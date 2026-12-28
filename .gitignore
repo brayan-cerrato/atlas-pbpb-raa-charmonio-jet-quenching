@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Datos: no se suben al repositorio (ver README)
+*.parquet
+*.root
+*.root.*
+jet_quenching/histogramas/cache_por_archivo
+*.parcial
+*.parcial.npz
+*.done
+log_*.txt

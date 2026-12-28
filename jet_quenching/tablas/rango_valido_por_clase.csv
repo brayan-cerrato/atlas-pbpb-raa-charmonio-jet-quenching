@@ -1,0 +1,17 @@
+eta,clase,pt_min,pt_max,primer_intervalo_excluido
+|eta|<2.5,0-5%,0.575,11.5,falsas 31 % en 11.5-13.2 GeV
+|eta|<2.5,5-10%,0.575,15.1,falsas 30 % en 15.1-17.3 GeV
+|eta|<2.5,10-20%,0.575,20.0,falsas 27 % en 20-23 GeV
+|eta|<2.5,20-30%,0.575,30.0,falsas 30 % en 30-37.5 GeV
+|eta|<2.5,30-40%,0.575,37.5,falsas 32 % en 37.5-47.5 GeV
+|eta|<2.5,40-50%,0.575,47.5,falsas 29 % en 47.5-60 GeV
+|eta|<2.5,50-60%,0.575,60.0,N esperadas = 4.7 < 10 en 60-75 GeV
+|eta|<2.5,60-80%,0.575,47.5,N esperadas = 9.3 < 10 en 47.5-60 GeV
+|eta|<1,0-5%,0.575,17.3,falsas 30 % en 17.3-20 GeV
+|eta|<1,5-10%,0.575,23.0,falsas 27 % en 23-26 GeV
+|eta|<1,10-20%,0.575,30.0,falsas 28 % en 30-37.5 GeV
+|eta|<1,20-30%,0.575,47.5,falsas 31 % en 47.5-60 GeV
+|eta|<1,30-40%,0.575,60.0,N esperadas = 7.4 < 10 en 60-75 GeV
+|eta|<1,40-50%,0.575,60.0,N esperadas = 4.2 < 10 en 60-75 GeV
+|eta|<1,50-60%,0.575,47.5,N esperadas = 6.6 < 10 en 47.5-60 GeV
+|eta|<1,60-80%,0.575,47.5,N esperadas = 4.3 < 10 en 47.5-60 GeV
