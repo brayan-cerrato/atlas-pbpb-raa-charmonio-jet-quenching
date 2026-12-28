@@ -5,7 +5,7 @@ Análisis de colisiones Pb+Pb a √s_NN = 5.02 TeV con los datos abiertos de ATL
 1. **`jpsi/`** — factor de modificación nuclear (R_AA) del J/ψ → μ⁺μ⁻.
 2. **`jet_quenching/`** — R_AA de hadrones cargados (*jet quenching*).
 
-Cada carpeta es independiente y sus notebooks están numerados en el orden en que se ejecutan. Todas las rutas son relativas a la carpeta del notebook.
+Cada carpeta es independiente y sus notebooks están numerados en el orden en que se ejecutan. Todo el código está en los notebooks, sin módulos aparte, y todas las rutas son relativas a la carpeta del notebook.
 
 ## Datos
 
@@ -23,8 +23,7 @@ Las tablas de referencia provienen de HEPData y sí están incluidas, en la carp
 
 | Archivo | Qué hace |
 |---|---|
-| `01_extraccion_muones.ipynb` | Lee los archivos ROOT de `archivos_ATLAS.txt` y guarda los muones en tablas Parquet (`datos/muones/`), en bloques de cinco archivos. También cuenta los eventos de cada archivo (`datos/eventos_por_archivo.csv`). |
-| `contar_eventos.py` | Cuenta los eventos por clase de centralidad. Lo usa el notebook anterior y también se puede ejecutar por separado. |
+| `01_extraccion_muones.ipynb` | Lee los archivos ROOT de `archivos_ATLAS.txt` y guarda los muones en tablas Parquet (`datos/muones/`), en bloques de cinco archivos. También cuenta los eventos de cada archivo por clase de centralidad (`datos/eventos_por_archivo.csv`); una sección opcional permite repetir solo ese recuento. |
 | `02_analisis_RAA_Jpsi.ipynb` | Análisis: selección de pares, masa invariante, ajuste de la señal, referencia *pp*, aceptación por Monte Carlo, rendimiento, R_AA y comparación con la medición publicada por ATLAS. |
 | `tablas/`, `figuras/` | Resultados que produce el análisis. |
 
@@ -32,19 +31,16 @@ Selección: |y| < 2, centralidad 0–80 %, siete intervalos de p_T entre 9 y 30 
 
 Limitaciones: la medición es inclusiva (no separa el J/ψ *prompt* del no *prompt*, mientras que la referencia *pp* es la del *prompt*) y se corrige por aceptación cinemática, pero no por eficiencia. La comparación con la medición publicada sirve como validación del procedimiento.
 
-**Para reproducir las figuras** hacen falta las 366 tablas Parquet de muones (unos 8 GB) en `jpsi/datos/muones/`. No están en el repositorio por su tamaño. Hay dos formas de obtenerlas:
+**Para reproducir las figuras y las tablas** hacen falta las 366 tablas Parquet de muones (unos 8 GB) en `jpsi/datos/muones/`. No están en el repositorio por su tamaño.
 
-- ejecutar `01_extraccion_muones.ipynb`, que lee unos 1800 archivos ROOT por red (del orden de dos días);
-- descargarlas ya extraídas (enlace pendiente de publicación).
-
-Con las tablas en su sitio, `02_analisis_RAA_Jpsi.ipynb` se ejecuta completo en unos cinco minutos.
+- **Forma recomendada:** descargar las tablas ya extraídas (enlace pendiente de publicación), descomprimirlas en `jpsi/datos/muones/` y ejecutar solo `02_analisis_RAA_Jpsi.ipynb`, que tarda unos cinco minutos. Así se obtienen exactamente las mismas tablas y figuras. **No hace falta ejecutar `01_extraccion_muones.ipynb`.**
+- **Desde los archivos ROOT:** ejecutar antes `01_extraccion_muones.ipynb`, que lee unos 1800 archivos por red (del orden de dos días). Sirve para comprobar cómo se obtuvieron las tablas, pero el resultado puede no ser idéntico: si la lectura de algún archivo falla por la red, el conjunto de archivos leídos cambia y los números varían ligeramente.
 
 ## 2. R_AA de hadrones cargados (`jet_quenching/`)
 
 | Archivo | Qué hace |
 |---|---|
-| `01_calculo_RAA_hadrones.ipynb` | Lee de forma remota los 20 archivos de `lista_archivos.csv`, llena los histogramas de trazas y calcula el R_AA, la sistemática por trazas falsas y el rango de p_T válido. |
-| `lectura_trazas.py`, `histogramas_finos.py`, `calculo_raa.py` | Módulos que usa el notebook: lectura y selección de trazas, histogramas y cálculo del R_AA. |
+| `01_calculo_RAA_hadrones.ipynb` | Lee de forma remota los 20 archivos de `lista_archivos.csv`, selecciona las trazas, llena los histogramas y calcula el R_AA, la sistemática por trazas falsas y el rango de p_T válido. |
 | `histogramas/histogramas_finos_totales.npz` | Histogramas sumados de los 20 archivos. |
 | `tablas/` | Tablas del R_AA y de la sistemática por trazas falsas. |
 | `02_figuras_RAA_hadrones.ipynb` | Genera todas las figuras (`figuras/eta_1/` y `figuras/eta_25/`) a partir de `tablas/` y `hepdata/`. |

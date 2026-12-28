@@ -231,3 +231,4 @@ jet_quenching/histogramas/cache_por_archivo
 *.parcial.npz
 *.done
 log_*.txt
+jpsi/datos/eventos_recuento.csv
