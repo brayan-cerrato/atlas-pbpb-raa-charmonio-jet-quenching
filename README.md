@@ -52,7 +52,13 @@ Selección: |η| < 1 como resultado principal y |η| < 2.5 como validación, en 
 
 ## Requisitos
 
-Python 3.10 o posterior con `numpy`, `pandas`, `matplotlib`, `scipy`, `uproot`, `awkward`, `pyarrow` y `jupyter`. Para la lectura remota hace falta además el cliente XRootD (paquete `xrootd`, que incluye la orden `xrdfs`).
+Python 3.11 y las bibliotecas de `requirements.txt`, que fija las versiones con las que se obtuvieron las tablas y figuras del repositorio:
+
+```bash
+pip install -r requirements.txt
+```
+
+Con otras versiones el código funciona igual, pero los resultados de los ajustes pueden diferir en los últimos decimales. El paquete `xrootd` (cliente XRootD, que incluye la orden `xrdfs`) solo hace falta para leer los archivos ROOT por red; no se necesita para reproducir las figuras a partir de las tablas ya extraídas.
 
 Para ejecutar un notebook desde la terminal:
 
