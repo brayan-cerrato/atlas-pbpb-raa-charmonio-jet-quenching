@@ -31,7 +31,7 @@ Selección: |y| < 2, centralidad 0–80 %, siete intervalos de p_T entre 9 y 30 
 
 Limitaciones: la medición es inclusiva (no separa el J/ψ *prompt* del no *prompt*, mientras que la referencia *pp* es la del *prompt*) y se corrige por aceptación cinemática, pero no por eficiencia. La comparación con la medición publicada sirve como validación del procedimiento.
 
-**Para reproducir las figuras y las tablas** hacen falta las 366 tablas Parquet de muones (unos 8 GB) en `jpsi/datos/muones/`. No están en el repositorio por su tamaño.
+**Para reproducir las figuras y las tablas** hacen falta las 366 tablas Parquet de muones (unos 8 GB) en `jpsi/datos/muones/`. No están en el repositorio por su tamaño; se descargan de Zenodo: [doi:10.5281/zenodo.25707592](https://doi.org/10.5281/zenodo.25707592) (15 archivos `.tar`; para extraerlos: `for f in muones_PbPb_2015_parte*.tar; do tar -xf "$f"; done`).
 
 - **Forma recomendada:** descargar las tablas ya extraídas (enlace pendiente de publicación), descomprimirlas en `jpsi/datos/muones/` y ejecutar solo `02_analisis_RAA_Jpsi.ipynb`, que tarda unos cinco minutos. Así se obtienen exactamente las mismas tablas y figuras. **No hace falta ejecutar `01_extraccion_muones.ipynb`.**
 - **Desde los archivos ROOT:** ejecutar antes `01_extraccion_muones.ipynb`, que lee unos 1800 archivos por red (del orden de dos días). Sirve para comprobar cómo se obtuvieron las tablas, pero el resultado puede no ser idéntico: si la lectura de algún archivo falla por la red, el conjunto de archivos leídos cambia y los números varían ligeramente.
